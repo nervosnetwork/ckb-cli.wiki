@@ -1,4 +1,4 @@
-# Transfer to time lock address
+# Transfer to address with timelock
 
 ### First generate a address with locktime
 ``` shell
