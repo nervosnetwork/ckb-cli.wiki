@@ -32,8 +32,8 @@ Password:
 CKB> wallet get-capacity --address ckt1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn3238390r7sv7dzgunt0yc0l7ue5usuymudk0gqqqqqqqgqyqsyxc6n
 total: 20000.0 (CKB)
 
-# Generate a complex transaction template
-CKB> tx template --tx-file ../tx.json
+# Initialize a complex transaction
+CKB> tx init --tx-file ../tx.json
 ok
 cat ../tx.json
 {
