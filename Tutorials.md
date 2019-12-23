@@ -107,13 +107,13 @@ CKB> wallet get-capacity --address ckb1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvs
 total: 5600000.0 (CKB)
 ```
 
-If you want to know the locked address corresponding source address and a unlock date, you can use `util to-genesis-multisig-addr`:
+If you want to know the locked address of corresponding source address and an unlock date, you can use `util to-genesis-multisig-addr`:
 ```
 CKB> util to-genesis-multisig-addr --sighash-address ckb1qyq8phsu3z4pvsdkd8xrcq9hea86ahjxadgs6xgtrv --locktime 2020-05-01
 "ckb1qyq8phsu3z4pvsdkd8xrcq9hea86ahjxadgs6xgtrv,2020-05-01,ckb1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn323cm0x48jcmcyd4vp6ww8nga7zew8dg2r06qrqzzqxzq8yq9ygd6z"
 ```
 
-Please note that `2020-05-01` is not precise, you can see some information about this locked address in [explorer](https://explorer.nervos.org/address/ckb1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn323cm0x48jcmcyd4vp6ww8nga7zew8dg2r06qrqzzqxzq8yq9ygd6z). It says `1000(th) Epoch (Estimated 2020-5-3 16:48)`, here the epoch number **1000** is a precise value, and the unlock time is about 2020-7-3.
+Please note that `2020-05-01` is not precise, you can see some information about this locked address in [explorer](https://explorer.nervos.org/address/ckb1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn323cm0x48jcmcyd4vp6ww8nga7zew8dg2r06qrqzzqxzq8yq9ygd6z). It says `1000(th) Epoch (Estimated 2020-5-3 16:48)`, here the epoch number **1000** is a precise value, and the unlock time is about 2020-5-3.
 
 Now if **1000(th)** epoch reached, you can transfer capacity from this locked address. Since I don't have the key of address `ckb1qyq8phsu3z4pvsdkd8xrcq9hea86ahjxadgs6xgtrv`, here we make an locked address in testnet for demonstration. Because the locked address rule is a little different from genesis cells, so we use `util to-multisig-addr` sub-command:
 ```
