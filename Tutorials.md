@@ -156,6 +156,6 @@ total: 5999.9999 (CKB)
 
 ## HD wallet (bip32)
 
-## Complex transaction
+## [Complex transaction](https://github.com/nervosnetwork/ckb-cli/wiki/Handle-Complex-Transaction)
 
 ## Multisignature transaction
