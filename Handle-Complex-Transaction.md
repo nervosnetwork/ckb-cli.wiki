@@ -1,5 +1,5 @@
 # Summary
-The `tx` subcommand handle common sighash/multisig transaction. Common here means we can manually select live cells(inputs) to use, and manually add any number of new live cells(outputs). The inputs and outputs must with [`sighash`](https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_sighash_all.c) or [`multisig`](https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_multisig_all.c#L31-L51) lock scripts. The process is based on a json format transaction file. We can initialize the file by `tx init`:
+The `tx` subcommand handle common sighash/multisig transaction. Common here means we can manually select live cells(inputs) to use, and manually add any number of new live cells(outputs). The inputs and outputs must with [`sighash`](https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_sighash_all.c) or [`multisig`](https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_multisig_all.c) lock scripts. The process is based on a json format transaction file. We can initialize the file by `tx init`:
 
 ```
 CKB> tx init --tx-file tx.json
