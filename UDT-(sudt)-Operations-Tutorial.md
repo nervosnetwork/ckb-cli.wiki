@@ -1,4 +1,4 @@
-Simple UDT(SUDT)/Extensible UDT script is a type script, as the [RFC25][rfc-sudt]/[xUDT][rfc-xudt] says UDT only support two operations `issue` and `transfer`. SUDT can work with any lock script, but in practice SUDT mostly work with [`anyone-can-pay`][rfc-acp] and [`cheque`][rfc-cheque] lock script. The `anyone-can-pay` lock let user transfer to a cell with some amount of SUDT without require to unlock the cell. The `cheque` lock let user issue or transfer to some address that unneeded to provide the required CKB capacity. More details please see the rfcs of two lock scripts.
+Simple UDT(SUDT) script is a type script, as the [RFC25][rfc-sudt] says UDT only support two operations `issue` and `transfer`. SUDT can work with any lock script, but in practice SUDT mostly work with [`anyone-can-pay`][rfc-acp] and [`cheque`][rfc-cheque] lock script. The `anyone-can-pay` lock let user transfer to a cell with some amount of SUDT without require to unlock the cell. The `cheque` lock let user issue or transfer to some address that unneeded to provide the required CKB capacity. More details please see the rfcs of two lock scripts.
 
 In this tutorial we will demonstrate several scenarios:
 
@@ -12,8 +12,6 @@ In this tutorial we will demonstrate several scenarios:
   - Claim the SUDT to an anyone-can-pay address
 * Iransfer some SUDT to a cheque address (for withdraw)
   - Withdraw the SUDT to an anyone-can-pay address
-* Issue some XUDT to an anyone-can-pay address
-  - Transfer XUDT to multiple anyone-can-pay addresses
 
 
 ## Prepare the tuturial
@@ -60,7 +58,7 @@ Then we copy the binaries to a direcotry and create a deployment config file.
 ```shell
 mkdir -p deploy-files/{contracts,migrations}
 cd deploy-files
-cp ckb-production-scripts/build/simple_udt ckb-production-scripts/build/xudt_rce ckb-production-scripts/build/anyone_can_pay ckb-cheque-script/build/release/ckb-cheque-script contracts
+cp ckb-production-scripts/build/simple_udt ckb-production-scripts/build/anyone_can_pay ckb-cheque-script/build/release/ckb-cheque-script contracts
 touch deployment.toml
 ```
 And the `deployment.toml` will be like this:
@@ -80,10 +78,6 @@ name = "simple_udt"
 enable_type_id = true
 location = { file = "contracts/simple_udt" }
 
-[[cells]]
-name = "xudt_rce"
-enable_type_id = true
-location = { file = "contracts/xudt_rce" }
 
 # reference to on-chain cells, this config is referenced by dep_groups.cells
 [[cells]]
@@ -138,43 +132,6 @@ ckb-cli-deploy deploy gen-txs \
 ckb-cli-deploy deploy apply-txs --migration-dir ./migrations --info-file ./info.json
 ```
 
-### Create RCE cell
-
-We also need a RCE cell which is a empty blacklist RC rule. The cell data is `0x00000000000000000000000000000000000000000000000000000000000000000000000000`.
-
-```shell
-ckb-cli wallet transfer \
-    --from-account <miner-address> \
-    --to-address <miner-address> \
-    --to-data 0x00000000000000000000000000000000000000000000000000000000000000000000000000 \
-    --capacity 237 \
-    --type-id
-# 0xe56041df5c8330ec372df352c3c396a6708ce78378fa7ddcfe4575cc2a507ad4
-```
-
-The we use `util cell-meta` subcommand to query the cell type script hash
-```shell
-ckb-cli util cell-meta --tx-hash 0xe56041df5c8330ec372df352c3c396a6708ce78378fa7ddcfe4575cc2a507ad4 --Index 0
-```
-The output:
-```yaml
-address: ckt1qyqyqnuss20vpevzrt46n0886h5yrn5l07jsgz7kfp
-data_hash: 0x31833253745bd4a0730e37a04104596ee57165bfab5ea2db7303d79d604aee33
-lock_hash: 0x1cdeae55a5768fe14b628001c6247ae84c70310a7ddcfdc73ac68494251e46ec
-output:
-  capacity: 0x4a817c800
-  lock:
-    args: 0x404f90829ec0e5821aeba9bce7d5e841ce9f7fa5
-    code_hash: 0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8
-    hash_type: type
-  type:
-    args: 0xdcee2c199731412fd9236a2364ea18c611eeff16ababb443a2c66f48a9652459
-    code_hash: 0x00000000000000000000000000000000000000000000000000545950455f4944
-    hash_type: type
-type_hash: 0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7
-```
-The `type_hash` field is the rce cell type hash, which is `0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7`.
-
 
 ### Create cell_deps.json 
 
@@ -183,21 +140,10 @@ The `cell_deps.json` is a config file to tell ckb-cli the script id (code_hash +
 * `acp` for anyone-can-pay lock script
 * `cheque` for cheque lock script
 * `sudt` for simple udt type script
-* `xudt` for xudt type script
-* `rce_cells` for add cell_dep to tx by given RCE cell type script hash
 
 Below is an example content:
 ```json
-{
-  "rce_cells": {
-    "0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7": {
-      "out_point": {
-        "tx_hash": "0xe56041df5c8330ec372df352c3c396a6708ce78378fa7ddcfe4575cc2a507ad4",
-        "index": "0x0"
-      },
-      "dep_type": "code"
-    }
-  },  
+{  
   "items": {
     "cheque": {
       "script_id": {
@@ -237,20 +183,7 @@ Below is an example content:
         },
         "dep_type": "code"
       }
-    },
-    "xudt": {
-      "script_id": {
-        "hash_type": "type",
-        "code_hash": "0xc82811e043350bc9b22ee232d696c55daa38fc76fa20a955bc29bef7740816e1"
-      },
-      "cell_dep": {
-        "out_point": {
-          "tx_hash": "0x1de8881ac390d3164ba8cbb361030dd5cd6d4851e7842d9bd04e2b98d3671aae",
-          "index": "0x0"
-        },
-        "dep_type": "code"
-      }
-    }    
+    } 
   }
 }
 ```
@@ -480,70 +413,7 @@ Query two account's amounts:
 * account 1: 1200
 * account 2: 1100
 
-### Issue some XUDT to an anyone-can-pay address
-First we create a new acp address for every account (owner, account1, account2):
-```shell
-# for owner
-ckb-cli udt new-empty-acp \
-    --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
-    --xudt-rce-args 0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7 \
-    --to ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
-    --cell-deps ./cell_deps.json 
-
-# for account1
-ckb-cli udt new-empty-acp \
-    --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
-    --xudt-rce-args 0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7 \
-    --to ckt1qyqfjslcvyaay029vvfxtn80rxnwmlma43xscrqn85 \
-    --cell-deps ./cell_deps.json 
-
-# for account2
-ckb-cli udt new-empty-acp \
-    --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
-    --xudt-rce-args 0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7 \
-    --to ckt1qyq9qaekmruccau7u3eff4wsv8v74gxmlptqj2lcte \
-    --cell-deps ./cell_deps.json 
-```
-The output:
-```yaml
-# owner
-acp-address: ckt1qzp552r7cdtkq4c3wjdt98ehwtdvwnglq0rwczrhavj5rggrg9mngqtaxw7avn4cp7x2f5vx69sl0uxvvhrz0vqcy8hg7
-transaction-hash: 0xac233b59435dc5588e528ff83b3df28c770ece3a687a9636049a9f9c9cd6335b
-# account 1
-acp-address: ckt1qzp552r7cdtkq4c3wjdt98ehwtdvwnglq0rwczrhavj5rggrg9mngqveg0uxzw7j84zkxyn9enh3nfhdla76cngpaxzg3
-transaction-hash: 0x719159258023dc899b43be04b9a62fbb891bea56e340e1053bf41f86b1809417
-# account 2
-acp-address: ckt1qzp552r7cdtkq4c3wjdt98ehwtdvwnglq0rwczrhavj5rggrg9mngq2swumd37vvw70wgu556hgxrk025rdls4suta6wf
-transaction-hash: 0xabd7d18bdf3df67b23b051c53a05d87c19926bdb56e0016744e32578328f8ec4
-```
-
-Issue 300 XUDT to account 1's acp address
-```shell
-ckb-cli udt issue \
-    --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
-    --xudt-rce-args 0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7 \
-    --udt-to ckt1qzp552r7cdtkq4c3wjdt98ehwtdvwnglq0rwczrhavj5rggrg9mngqveg0uxzw7j84zkxyn9enh3nfhdla76cngpaxzg3:300 \
-    --to-acp-address \
-    --cell-deps ./cell_deps.json
-```
-
-Transfer 150 XUDT to owner, 100 XUDT to account 2, from account 1:
-```shell
-ckb-cli udt transfer \
-    --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
-    --xudt-rce-args 0x2196f0daef6ebbff32846ae56df7499d16c9551cebc27f77e8a5e2e0c3d756b7 \
-    --sender ckt1qzp552r7cdtkq4c3wjdt98ehwtdvwnglq0rwczrhavj5rggrg9mngqveg0uxzw7j84zkxyn9enh3nfhdla76cngpaxzg3 \
-    --udt-to ckt1qzp552r7cdtkq4c3wjdt98ehwtdvwnglq0rwczrhavj5rggrg9mngqtaxw7avn4cp7x2f5vx69sl0uxvvhrz0vqcy8hg7:150 \
-    --udt-to ckt1qzp552r7cdtkq4c3wjdt98ehwtdvwnglq0rwczrhavj5rggrg9mngq2swumd37vvw70wgu556hgxrk025rdls4suta6wf:100 \
-    --to-acp-address \
-    --cell-deps ./cell_deps.json
-```
-Query three account's amounts:
-* owner: 150
-* account 1: 50
-* account 2: 100
 
 [rfc-sudt]: https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0025-simple-udt/0025-simple-udt.md
-[rfc-xudt]: https://talk.nervos.org/t/rfc-extensible-udt/5337
 [rfc-acp]: https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0026-anyone-can-pay/0026-anyone-can-pay.md
 [rfc-cheque]: https://github.com/nervosnetwork/rfcs/pull/308/files
