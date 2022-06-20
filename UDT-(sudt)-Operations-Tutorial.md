@@ -227,7 +227,7 @@ ckb-cli wallet transfer --from-account <miner-address> --to-address ckt1qyq9qaek
 
 Issue 2000 SUDT to a cheque address which the sender is the sudt owner and the receiver is account 1.
 ```shell
-ckb-cli udt issue \
+ckb-cli sudt issue \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --udt-to ckt1qyqfjslcvyaay029vvfxtn80rxnwmlma43xscrqn85:2000 \
     --to-cheque-address \
@@ -242,7 +242,7 @@ transaction-hash: 0xefe513ae065293c0cce8a962f9c7a0386eaa1d1495e91d93611183dbb111
 ```
 The address is the cheque address. We can use this address to query the amount.
 ```shell
-ckb-cli udt get-amount \
+ckb-cli sudt get-amount \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --address ckt1qzmzgux98l3r9jqjp7qm6ewj047c3u0zhl27fy7syxd94l2muwukyqfydu2yhskr8feutg9wdvltwqtf3vey5uy2s8u8hdcakd5me8tesxl5c22f0h37sxs5xgzjg \
     --cell-deps ./cell_deps.json
@@ -260,7 +260,7 @@ total_amount: "2000"
 
 Then we create a cell with SUDT type script and anyone-can-pay lock script (account 1) for receiving the SUDT.
 ```shell
-ckb-cli udt new-empty-acp \
+ckb-cli sudt new-empty-acp \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --to ckt1qyqfjslcvyaay029vvfxtn80rxnwmlma43xscrqn85 \
     --cell-deps ./cell_deps.json 
@@ -273,7 +273,7 @@ transaction-hash: 0xf6f37d3b777a318326d92b5496f28f6d3a4477554de09885172ff45e9a33
 
 Query the amount of the new created anyone-can-pay cell.
 ```shell
-ckb-cli udt get-amount \
+ckb-cli sudt get-amount \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --address ckt1qq3u9z7fjxzqsxqpqh77k9eex05tdwljqruwrs5x47v5uw96357nuqveg0uxzw7j84zkxyn9enh3nfhdla76cngw3fvxw \
     --cell-deps ./cell_deps.json
@@ -299,7 +299,7 @@ ckb-cli sudt cheque-claim \
 ```
 Query the SUDT amount of account 1.
 ```shell
-ckb-cli udt get-amount \
+ckb-cli sudt get-amount \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --address ckt1qq3u9z7fjxzqsxqpqh77k9eex05tdwljqruwrs5x47v5uw96357nuqveg0uxzw7j84zkxyn9enh3nfhdla76cngw3fvxw \
     --cell-deps ./cell_deps.json
@@ -325,7 +325,7 @@ transaction-hash: 0x11a370d042e79f7b48ce2f25d1306a4af91dc15722568873ce7a4efac8ff
 
 Transfer a part of the claimd SUDT to new cell.
 ```shell
-ckb-cli udt transfer \
+ckb-cli sudt transfer \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --sender ckt1qq3u9z7fjxzqsxqpqh77k9eex05tdwljqruwrs5x47v5uw96357nuqveg0uxzw7j84zkxyn9enh3nfhdla76cngw3fvxw \
     --udt-to ckt1qq3u9z7fjxzqsxqpqh77k9eex05tdwljqruwrs5x47v5uw96357nuq2swumd37vvw70wgu556hgxrk025rdls4sn8j5qk:600 \
@@ -342,7 +342,7 @@ Then if we query the two above anyone-can-pay address the amount will be:
 
 Issue 300 SUDT to account 1's anyone-can-pay address
 ``` shell
-ckb-cli udt issue \
+ckb-cli sudt issue \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --udt-to ckt1qq3u9z7fjxzqsxqpqh77k9eex05tdwljqruwrs5x47v5uw96357nuqveg0uxzw7j84zkxyn9enh3nfhdla76cngw3fvxw:300 \
     --to-acp-address \
@@ -354,7 +354,7 @@ Then if we query the account 1's amount, it become 1700.
 
 Transfer 500 SUDT from account 1 anyone-can-pay address to account 2 cheque address:
 ```shell
-ckb-cli udt transfer \
+ckb-cli sudt transfer \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --sender ckt1qq3u9z7fjxzqsxqpqh77k9eex05tdwljqruwrs5x47v5uw96357nuqveg0uxzw7j84zkxyn9enh3nfhdla76cngw3fvxw \
     --udt-to ckt1qyq9qaekmruccau7u3eff4wsv8v74gxmlptqj2lcte:500 \
@@ -382,7 +382,7 @@ Query two account's amounts again:
 
 Transfer 500 SUDT from account 1 anyone-can-pay address to account 2 cheque address:
 ```shell
-ckb-cli udt transfer \
+ckb-cli sudt transfer \
     --owner ckt1qyq86vaa6e8tsruv5ngcd5tp7lcvcewxy7cquuksvj \
     --sender ckt1qq3u9z7fjxzqsxqpqh77k9eex05tdwljqruwrs5x47v5uw96357nuqveg0uxzw7j84zkxyn9enh3nfhdla76cngw3fvxw \
     --udt-to ckt1qyq9qaekmruccau7u3eff4wsv8v74gxmlptqj2lcte:500 \
