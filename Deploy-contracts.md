@@ -1,7 +1,5 @@
 # How to use ckb-cli to deploy a contract
 
-**NOTE**: This feature is currently under review: https://github.com/nervosnetwork/ckb-cli/pull/397
-
 ## 1. Initialization config
 ```shell
 ckb-cli deploy init-config --deployment-config deployment.toml
