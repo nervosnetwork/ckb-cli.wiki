@@ -18,7 +18,7 @@ $ ckb-cli account import-keystore --path "Wallet x.json"
 ```
 
 
-# ckb-cli and Nueron use the keystore in different way
+# ckb-cli and Neuron use the keystore in different way
 
  - ckb-cli use master key (path=`m`) as primary key, show in `account list`, default private key used by `wallet transfer`, please also notice that ckb-cli can use [BIP44][1] address speace too.
  - Neuron currently only use [BIP44][1] address space (path=`m/44'/309'/0'`).
