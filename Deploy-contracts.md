@@ -31,7 +31,7 @@ Cell required for this transaction
 Mark the name of the cells for some future business.
 
 #### enable_type_id
-This cells enable type id.
+This cell enable type id.
 
 #### location
 The field of this cell can be in the chain, or it can be uploaded locally.
