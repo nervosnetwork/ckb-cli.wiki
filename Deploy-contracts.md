@@ -215,8 +215,8 @@ lock_script:
 network: ckb_testnet
 ```
 
-Then the `[multisig_config]` section we add above multisig lock script for future use (update cell binary**.
-**NOTE** : due to a bug, the address in `sighash_addresses` list must all be **short** sighash address.
+Then the `[multisig_config]` section we add above multisig lock script for future use (update cell binary).
+**NOTE** : due to a bug, the address in `sighash_addresses` list must all be **short** sighash address before v1.8.0.
 
 ## Generate the deploy transaction
 
