@@ -76,7 +76,7 @@ total: 0.0 (CKB)
 ## Transfer capacity to an address
 Use `wallet transfer` to transfer capacity from one address to another. If you want to know full functionalities of this sub-command, just type `wallet transfer --help`.
 ```
-CKB> wallet transfer --from-account ckt1qyqd5eyygtdmwdr7ge736zw6z0ju6wsw7rssu8fcve --to-address ckt1qyqrq6m2spk7rz8mksz70dp92lcmnrre03dsqrfdlh --capacity 20000 --tx-fee 0.00001
+CKB> wallet transfer --from-account ckt1qyqd5eyygtdmwdr7ge736zw6z0ju6wsw7rssu8fcve --to-address ckt1qyqrq6m2spk7rz8mksz70dp92lcmnrre03dsqrfdlh --capacity 20000 --max-tx-fee 0.00001
 Password: 
 0xe0cd7f097c4e7143a3ba0780fbe6ede5ac2b2a063b1ff23d886632662fdfe259
 ```
@@ -126,7 +126,7 @@ target_epoch: "Epoch { number: 148, index: 1215, length: 1800 }"
 
 Then we transfer some capacity to this time locked address.
 ```
-CKB> wallet transfer --from-account ckt1qyqrq6m2spk7rz8mksz70dp92lcmnrre03dsqrfdlh --to-address ckt1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn32szaa7f7d4u074m5tfa8jvz098ud8jsdv09qqqzlsgzq8yqqq39na --capacity 6000 --tx-fee 0.00001
+CKB> wallet transfer --from-account ckt1qyqrq6m2spk7rz8mksz70dp92lcmnrre03dsqrfdlh --to-address ckt1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn32szaa7f7d4u074m5tfa8jvz098ud8jsdv09qqqzlsgzq8yqqq39na --capacity 6000 --max-tx-fee 0.00001
 Password:
 0xc0aea48a815bfde35c373404e3ab757c6cfbe85b89f46f1948c3134b7a92e3f1
 ```
@@ -139,7 +139,7 @@ total: 6000.0 (CKB)
 
 Since `"2019-12-20T21:00:00+08:00"` is a past time, we can transfer from this time locked address now.
 ```
-CKB> wallet transfer --from-account ckt1qyqrq6m2spk7rz8mksz70dp92lcmnrre03dsqrfdlh --from-locked-address ckt1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn32szaa7f7d4u074m5tfa8jvz098ud8jsdv09qqqzlsgzq8yqqq39na --to-address ckt1qyqfl02ldufnnvru7vgfzexhglf83xylmhkqfvh7l8 --capacity 5999.9999 --tx-fee 0.0001
+CKB> wallet transfer --from-account ckt1qyqrq6m2spk7rz8mksz70dp92lcmnrre03dsqrfdlh --from-locked-address ckt1q3w9q60tppt7l3j7r09qcp7lxnp3vcanvgha8pmvsa3jplykxn32szaa7f7d4u074m5tfa8jvz098ud8jsdv09qqqzlsgzq8yqqq39na --to-address ckt1qyqfl02ldufnnvru7vgfzexhglf83xylmhkqfvh7l8 --capacity 5999.9999 --max-tx-fee 0.0001
 Password:
 0x4dddd6fc50396a3a67bad0da7442640a261a6b6a2d0ca6becb666e21bf7fc778
 ``` 
