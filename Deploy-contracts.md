@@ -50,7 +50,7 @@ ckb-cli deploy gen-txs \
 The parameter ```--from-address``` use the current miner's account. (same afterwards)
 
 ### dep_groups
-The cells that the transaction depends on. If you don’t need it, don’t remove it.
+The cells that the transaction depends on. If you don’t need it, just remove it.
 
 #### cells
 Cells added above.
