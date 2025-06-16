@@ -78,7 +78,7 @@ total_count: 1
 Also we need to add multisig configration of this address, so we can use inputs/outputs with corresponding multisig lock scripts:
 
 ```
-CKB> tx add-multisig-config --sighash-address ckt1qyqdfjzl8ju2vfwjtl4mttx6me09hayzfldq8m3a0y --tx-file tx.json
+CKB> tx add-multisig-config --multisig-code-hash legacy --sighash-address ckt1qyqdfjzl8ju2vfwjtl4mttx6me09hayzfldq8m3a0y --tx-file tx.json
 ok
 ```
 
