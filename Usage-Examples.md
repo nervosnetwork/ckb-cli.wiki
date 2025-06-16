@@ -96,7 +96,7 @@ total_capacity: 20000.0 (CKB)
 total_count: 1
 
 # Add a multisig config of the mutlisig address
-CKB> tx add-multisig-config --sighash-address ckt1qyqdfjzl8ju2vfwjtl4mttx6me09hayzfldq8m3a0y --tx-file ../tx.json
+CKB> tx add-multisig-config  --multisig-code-hash legacy --sighash-address ckt1qyqdfjzl8ju2vfwjtl4mttx6me09hayzfldq8m3a0y --tx-file ../tx.json
 ok
 
 # Add the live cell as input to the transaction
