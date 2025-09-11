@@ -198,6 +198,7 @@ Then in `[lock]` section we create a new multisig lock script to setup the outpu
 ckb-cli tx build-multisig-address \
   --require-first-n 0 \
   --threshold 2 \
+  --multisig-code-hash legacy \
   --sighash-address ckt1qyqzrfpwkmmxcrpjgzfp300hcrvgargft3hsvn3n95 \
   --sighash-address ckt1qyqqs022tdfnut49a0hf9fhhss4ae2ky258s6dnz0s \
   --sighash-address ckt1qyq03qlrzc0lfggp98z87qx7eq6vc5wvxj9qgjuu5u
