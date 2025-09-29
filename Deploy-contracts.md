@@ -109,6 +109,7 @@ location = { tx_hash = "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 # Dep group cells
 [[dep_groups]]
 name = "my_dep_group"
+enable_type_id = false
 cells = [
   "my_cell",
   "genesis_cell"
@@ -152,6 +153,7 @@ location = { tx_hash = "0x549f8043e001717b2e999c5f1238367516f7bd0dc1be502051f639
 # Dep group cells
 [[dep_groups]]
 name = "omni_lock_dep_group"
+enable_type_id = false
 cells = [ "omni_lock", "seck256k1_data" ]
 
 # The lock script set to output cells
