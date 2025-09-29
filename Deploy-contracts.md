@@ -16,6 +16,7 @@ location = { file = "compact_udt_lock" }
 
 [[dep_groups]]
 name = "my_dep_group"
+enable_type_id = false
 cells = []
 
 [lock]
